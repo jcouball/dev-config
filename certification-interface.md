@@ -188,6 +188,12 @@ SSH server
 
 A `SKIP` is decided by what the machine is, the way the provisioning script it
 mirrors decides whether to run. It is reported on every run on that machine.
+The same check is made for real on a machine that can have the thing, so on a
+real machine the repo configures nothing is skipped.
+
+Something no machine can check about itself, such as whether a client on
+another machine can connect, is not a check and gets no line. The README's
+"What certification cannot cover" is where it is named.
 A warning that everyone is expected to ignore should be a `SKIP`, because a
 warning nobody acts on teaches readers to skim warnings.
 
@@ -276,8 +282,9 @@ record makes no tag in any of these cases:
   changes, before verify runs or after it.
 - The session cannot push to GitHub.
 - verify fails on the machine, or does not print its completion record.
-- verify leaves a check unmade on the machine: a warning, or an excluded check
-  the repo's README does not name as one no machine can make about itself.
+- verify leaves a check unmade on the machine: a warning or an excluded check.
+  The clean machine excludes some checks, so a tag made past one here would
+  claim a check that neither half made.
 
 The tree comparison is what lets a branch run count. A rebase merge gives the
 commits new SHAs, so the commit on `main` is never the commit a branch run
