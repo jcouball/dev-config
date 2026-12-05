@@ -38,6 +38,7 @@ else. Run the script again after a repo gains the directory.
 ├── README.md
 ├── CLAUDE.md
 ├── clone-repos.sh
+├── certification-interface.md       what the three repos' certification scripts share
 ├── .gitignore                       ignores the three directories below
 ├── mac-dev-config/                  a clone, its own repo
 ├── ubuntu-dev-config/               a clone, its own repo
@@ -121,6 +122,13 @@ checked with a temporary destination directory, not a real home directory.
 
 Test a branch the way its repo says to: a certification run in a VM for the
 Mac and Windows repos, and in a container for the Ubuntu repo.
+
+## Certification scripts
+
+Each config repo certifies its rebuild with three scripts: certify, verify and
+record. [The certification script interface](certification-interface.md) says
+what the three repos' scripts have in common: names, options, output, verdicts,
+logs and the tag. Each repo's README says how to run a certification there.
 
 ## Where issues go
 
