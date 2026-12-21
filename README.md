@@ -11,7 +11,8 @@ Each is a chezmoi source for one operating system:
 
 This repo holds no machine configuration. It holds what the three share when
 they are worked on side by side: instructions for coding agents, the script that
-clones them, and issues for changes that span more than one of them.
+clones them, documents that apply to all three, and issues for changes that
+span more than one of them.
 
 ## Set up the workspace
 
@@ -39,6 +40,7 @@ else. Run the script again after a repo gains the directory.
 ├── CLAUDE.md
 ├── clone-repos.sh
 ├── certification-interface.md       what the three repos' certification scripts share
+├── mise.md                          the mise commands for the jobs that come up
 ├── .gitignore                       ignores the three directories below
 ├── mac-dev-config/                  a clone, its own repo
 ├── ubuntu-dev-config/               a clone, its own repo
@@ -129,6 +131,14 @@ Each config repo certifies its rebuild with three scripts: certify, verify and
 record. [The certification script interface](certification-interface.md) says
 what the three repos' scripts have in common: names, options, output, verdicts,
 logs and the tag. Each repo's README says how to run a certification there.
+
+## mise
+
+mise installs the language runtimes on every machine. [The mise cheat sheet](mise.md)
+lists its commands by job: checking for newer versions, upgrading the pinned
+runtimes, pinning a version for one project, running a command under another
+version. The commands are the same on every machine. Each repo's README says
+how a version change is committed and certified there.
 
 ## Where issues go
 
