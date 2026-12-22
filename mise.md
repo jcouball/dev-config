@@ -60,7 +60,7 @@ which commands move it.
 | Set to | Used for | Moves when |
 | --- | --- | --- |
 | an exact version, `ruby = "4.0.10"` | runtimes, compilers, and anything a build is tied to, such as ant | someone runs `mise upgrade --bump` or edits the file |
-| `latest` | tools that only read files, such as actionlint, arbitre, shellcheck and lychee | `mise upgrade` runs, which topgrade does |
+| `latest` | tools that only read files, such as arbitre, shellcheck and lychee | `mise upgrade` runs, which topgrade does |
 
 The test for a new entry: if upgrading it could make a build fail or change
 what the build produces, pin it.
