@@ -319,6 +319,10 @@ in `-main`.
 A `--verify-only` run writes a verify transcript and no result, so record
 cannot record it.
 
+An `--apply-branch` run on the Mac writes `apply-<stamp>-<branch>.log` and a
+verify transcript, and no result, so record cannot record an `--apply-branch`
+run either. Its file names have the branch for `main` too.
+
 ## Where a repo differs
 
 The platforms force some differences, and a few are kept because changing them
@@ -329,9 +333,16 @@ buys nothing. Each repo's README says where it differs and why.
 | Scripts run from | a checkout | a checkout | `~\.local\bin`, deployed |
 | Clean machine | tart VM cloned from a base VM | QEMU VM cloned from a base image | Hyper-V VM restored from a checkpoint |
 | Left after a run | running | shut down | running |
-| Extra certify options | none | `--inspect` | `-NoRestore` |
+| Extra certify options | `--apply-branch <branch>` | `--inspect` | `-NoRestore` |
 | Extra verdict condition | none | none | every step of the rebuild exits 0 |
 | Pushes the tag with | the user's GitHub login | a deploy key | a deploy key |
+
+`--apply-branch <branch>` on the Mac applies a pushed branch to the VM the last
+full run left, without rebuilding the VM, and runs verify. It makes the same
+checkout checks as `--branch`, and it cannot be given with `--branch`,
+`--verify-only` or `--no-replace`. Its verdict is
+`CHECKS PASSED -- NOT A CERTIFICATION` with exit status 0, or `CHECKS FAILED`
+with exit status 1.
 
 `--inspect` on Ubuntu starts the VM the last run left and opens a shell in it.
 The VM is shut down when the shell ends.
